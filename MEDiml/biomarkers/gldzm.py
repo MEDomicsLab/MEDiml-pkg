@@ -382,9 +382,9 @@ def glnu(gldzm: np.ndarray) -> float:
     Returns:
         float: the gray level non-uniformity feature
     """
+    n_s = np.sum(gldzm)  # Number of zones, taken before normalization
     gldzm = gldzm / np.sum(gldzm)  # Normalization of gldzm
     p_g = np.transpose(np.sum(gldzm, 1))  # Gray-Level Vector
-    n_s = np.sum(gldzm)
 
     #Gray level non-uniformity
     return np.sum(np.power(p_g, 2)) * n_s
@@ -417,9 +417,9 @@ def zdnu(gldzm: np.ndarray) -> float:
     Returns:
         float: the zone distance non-uniformity feature
     """
+    n_s = np.sum(gldzm)  # Number of zones, taken before normalization
     gldzm = gldzm / np.sum(gldzm)  # Normalization of gldzm
     p_d = np.sum(gldzm, 0)  # Distance Zone Vector
-    n_s = np.sum(gldzm)
 
     #Zone distance non-uniformity
     return np.sum(np.power(p_d, 2)) * n_s
@@ -452,8 +452,7 @@ def z_perc(gldzm, vol_int):
     Returns:
         float: the zone percentage feature
     """
-    gldzm = gldzm / np.sum(gldzm)  # Normalization of gldzm
-    n_s = np.sum(gldzm)
+    n_s = np.sum(gldzm)  # Number of zones
 
     #Zone percentage
     return n_s/np.sum(~np.isnan(vol_int[:]))
