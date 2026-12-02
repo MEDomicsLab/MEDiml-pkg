@@ -392,8 +392,8 @@ def glnu(glszm: np.ndarray) -> float:
         float: the grey level non-uniformity feature
 
     """
+    n_s = np.sum(glszm)  # Number of zones, taken before normalization
     glszm = glszm/np.sum(glszm)  # Normalization of glszm
-    n_s = np.sum(glszm)
 
     pg = np.transpose(np.sum(glszm, 1))  # Gray-Level Vector
 
@@ -431,8 +431,8 @@ def zsnu(glszm: np.ndarray) -> float:
         float: the zone size non-uniformity feature
 
     """
+    n_s = np.sum(glszm)  # Number of zones, taken before normalization
     glszm = glszm/np.sum(glszm)  # Normalization of glszm
-    n_s = np.sum(glszm)
 
     pz = np.sum(glszm, 0)  # Zone Size Vector
 

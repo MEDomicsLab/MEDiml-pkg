@@ -536,7 +536,7 @@ def get_dict(vol: np.ndarray) -> dict:
         dict: dictionary with feature values
 
     """
-    ngldm_dict =  get_ngldm_features(vol, intensity_range=[np.nan, np.nan])
+    ngldm_dict =  get_ngldm_features(vol)
     return ngldm_dict
 
 def lde(ngldm_dict: np.ndarray)-> float:

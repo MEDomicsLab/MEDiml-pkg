@@ -537,13 +537,9 @@ def inv_var(glcm_dict: Dict) -> Union[float, List[float]]:
     inv_var = []
     for key in glcm_dict.keys():
         for glcm in glcm_dict[key]:
-            df_pij, df_pi, _, _, _, _ = glcm.get_cm_data([np.nan, np.nan])
-            mu_marg = np.sum(df_pi.i * df_pi.pi)
-            var_marg = np.sum((df_pi.i - mu_marg) ** 2.0 * df_pi.pi)
-            if var_marg == 0.0:
-                temp.append(1.0)
-            else:
-                temp.append(1.0 / var_marg * (np.sum(df_pij.i * df_pij.j * df_pij.pij) - mu_marg ** 2.0))
+            df_pij, _, _, _, _, _ = glcm.get_cm_data([np.nan, np.nan])
+            df_sel = df_pij[df_pij.i != df_pij.j]
+            temp.append(np.sum(df_sel.pij / (df_sel.i - df_sel.j) ** 2.0))
         if len(glcm_dict) <= 1:
             return sum(temp) / len(temp)
         else:

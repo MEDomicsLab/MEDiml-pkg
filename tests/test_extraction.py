@@ -127,3 +127,30 @@ class TestExtraction:
         assert abs(kurt + 0.355) < 0.01
         assert skewness == stats["Fstat_skew"]
         assert abs(skewness - 1.08) < 0.01
+
+    def test_single_texture_features(self):
+        # The per-feature functions must give the same values as extract_all, i.e. the IBSI reference
+        # values for the digital phantom (3D, merged).
+        phantom = self.__get_phantom()
+        roi = self.__get_random_roi()
+        vol_int_re = MEDiml.processing.roi_extract(
+            vol=phantom,
+            roi=roi
+        )
+
+        glszm = MEDiml.biomarkers.glszm.get_single_matrix(vol_int_re)
+        assert abs(MEDiml.biomarkers.glszm.glnu(glszm) - 1.4) < 0.01
+        assert abs(MEDiml.biomarkers.glszm.zsnu(glszm) - 1.0) < 0.01
+
+        gldzm = MEDiml.biomarkers.gldzm.get_single_matrix(vol_int_re, roi)
+        assert abs(MEDiml.biomarkers.gldzm.glnu(gldzm) - 1.4) < 0.01
+        assert abs(MEDiml.biomarkers.gldzm.zdnu(gldzm) - 5.0) < 0.01
+        assert abs(MEDiml.biomarkers.gldzm.z_perc(gldzm, vol_int_re) - 0.0676) < 0.001
+
+        ngldm = MEDiml.biomarkers.ngldm.get_dict(vol_int_re)
+        assert abs(MEDiml.biomarkers.ngldm.glnu(ngldm) - 37.9) < 0.1
+
+        glcm = MEDiml.biomarkers.glcm.get_glcm_matrices(vol_int_re)
+        inv_var = MEDiml.biomarkers.glcm.inv_var(glcm)
+        assert abs(inv_var - MEDiml.biomarkers.glcm.extract_all(vol_int_re)["Fcm_inv_var"]) < 1e-9
+        assert abs(inv_var - 0.0574) < 0.001
